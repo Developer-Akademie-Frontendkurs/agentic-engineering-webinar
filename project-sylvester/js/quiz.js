@@ -78,13 +78,9 @@ const Quiz = (() => {
     feedback.classList.add("quiz__feedback--error");
   }
 
-  function isOpen() {
-    return dialog.open;
-  }
-
   function close() {
     dialog.close();
   }
 
-  return { open, openSolved, close, isOpen };
+  return { open, openSolved, close };
 })();

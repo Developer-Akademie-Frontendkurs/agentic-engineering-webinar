@@ -168,6 +168,11 @@ h1 {
   list-style: none;
 }
 
+.battery__item {
+  display: block;
+  margin: 0;
+}
+
 .stage {
   display: grid;
   grid-template-columns: 64px 1fr 30px;

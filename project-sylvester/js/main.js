@@ -36,8 +36,7 @@ const App = (() => {
       Render.renderAll();
     } catch (requestError) {
       showError();
-    }
-  }
+    }  }
 
   function resetProgress() {
     const confirmed = window.confirm(

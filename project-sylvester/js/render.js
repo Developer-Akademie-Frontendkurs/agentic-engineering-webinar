@@ -70,7 +70,10 @@ const Render = (() => {
       }
     });
 
-    return button;
+    const item = document.createElement("li");
+    item.className = "battery__item";
+    item.appendChild(button);
+    return item;
   }
 
   function renderAll() {
