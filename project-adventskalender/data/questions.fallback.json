@@ -1,0 +1,362 @@
+[
+  {
+    "day": 1,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welche Pflanze hängt man traditionell als Kuss-Zweig auf?",
+    "options": [
+      "Tanne",
+      "Mistelzweig",
+      "Stechpalme",
+      "Efeu"
+    ],
+    "correctIndex": 1,
+    "reward": "🎁 Ein Kuss unter dem Mistelzweig!",
+    "id": "28UrFrVKLqo"
+  },
+  {
+    "day": 2,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Wie viele Kerzen hat ein klassischer Adventskranz?",
+    "options": [
+      "Zwei",
+      "Drei",
+      "Vier",
+      "Fünf"
+    ],
+    "correctIndex": 2,
+    "reward": "🕯️ Vier Kerzen leuchten für dich!",
+    "id": "nlreZiAmcWw"
+  },
+  {
+    "day": 3,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welches Tier zieht den Schlitten des Weihnachtsmanns?",
+    "options": [
+      "Pferde",
+      "Rentiere",
+      "Hunde",
+      "Pinguine"
+    ],
+    "correctIndex": 1,
+    "reward": "🦌 Die Rentiere schnauben vor Freude!",
+    "id": "icu4lNjHk0E"
+  },
+  {
+    "day": 4,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was backt man in der Adventszeit oft?",
+    "options": [
+      "Osterhasen",
+      "Plätzchen",
+      "Grillwürstchen",
+      "Eis am Stiel"
+    ],
+    "correctIndex": 1,
+    "reward": "🍪 Ein frisches Plätzchen für dich!",
+    "id": "oAHrjOIO3zk"
+  },
+  {
+    "day": 5,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welcher Baum wird zu Weihnachten geschmückt?",
+    "options": [
+      "Tanne",
+      "Kaktus",
+      "Palme",
+      "Eiche"
+    ],
+    "correctIndex": 0,
+    "reward": "🌲 Dein Baum glitzert!",
+    "id": "-xKodAa58Vo"
+  },
+  {
+    "day": 6,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Wie heißt der 24. Dezember?",
+    "options": [
+      "Silvester",
+      "Heiligabend",
+      "Ostersonntag",
+      "Karneval"
+    ],
+    "correctIndex": 1,
+    "reward": "🕯️ Heiligabend ist nicht mehr weit!",
+    "id": "fnyFn_x2mls"
+  },
+  {
+    "day": 7,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welche Farbe hat der klassische Weihnachtsmann-Anzug?",
+    "options": [
+      "Blau",
+      "Grün",
+      "Rot",
+      "Gelb"
+    ],
+    "correctIndex": 2,
+    "reward": "🎅 Ho ho ho, super gemacht!",
+    "id": "91xUti6gESM"
+  },
+  {
+    "day": 8,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was liegt traditionell unter dem Weihnachtsbaum?",
+    "options": [
+      "Geschenke",
+      "Sandburgen",
+      "Schneemänner",
+      "Fahrräder"
+    ],
+    "correctIndex": 0,
+    "reward": "🎁 Ein Geschenk wartet auf dich!",
+    "id": "VXY2LuZk9y8"
+  },
+  {
+    "day": 9,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welcher Monat ist der Adventsmonat?",
+    "options": [
+      "November",
+      "Dezember",
+      "Januar",
+      "Oktober"
+    ],
+    "correctIndex": 1,
+    "reward": "📅 Der Dezember steckt voller Magie!",
+    "id": "hrYnhJtY31I"
+  },
+  {
+    "day": 10,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Wie viele Tage hat der Dezember?",
+    "options": [
+      "28",
+      "30",
+      "31",
+      "32"
+    ],
+    "correctIndex": 2,
+    "reward": "🗓️ Ein langer Monat voller Vorfreude!",
+    "id": "UjynUXrIqRc"
+  },
+  {
+    "day": 11,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welches Gewürz ist typisch für Lebkuchen?",
+    "options": [
+      "Zimt",
+      "Pfeffer",
+      "Knoblauch",
+      "Chili"
+    ],
+    "correctIndex": 0,
+    "reward": "🍯 Es duftet nach Zimt!",
+    "id": "pwvkirbkRII"
+  },
+  {
+    "day": 12,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was leuchtet am geschmückten Weihnachtsbaum?",
+    "options": [
+      "Regenschirme",
+      "Kerzen",
+      "Fußbälle",
+      "Gießkannen"
+    ],
+    "correctIndex": 1,
+    "reward": "✨ Dein Baum leuchtet wunderschön!",
+    "id": "pX2ewhLz9Bo"
+  },
+  {
+    "day": 13,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Wer bringt in vielen deutschen Familien die Weihnachtsgeschenke?",
+    "options": [
+      "Der Osterhase",
+      "Das Christkind",
+      "Die Zahnfee",
+      "Der Sandmann"
+    ],
+    "correctIndex": 1,
+    "reward": "🌟 Das Christkind hat dich gesehen!",
+    "id": "m_AARo0lp30"
+  },
+  {
+    "day": 14,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Wer kommt traditionell am 6. Dezember?",
+    "options": [
+      "Nikolaus",
+      "Osterhase",
+      "Weihnachtsmann",
+      "Zahnfee"
+    ],
+    "correctIndex": 0,
+    "reward": "🥾 Dein Stiefel ist voller Süßigkeiten!",
+    "id": "OaQZNwmabDo"
+  },
+  {
+    "day": 15,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welches Weihnachtslied beginnt mit „Stille Nacht“?",
+    "options": [
+      "O Tannenbaum",
+      "Stille Nacht, heilige Nacht",
+      "Jingle Bells",
+      "Ihr Kinderlein, kommet"
+    ],
+    "correctIndex": 1,
+    "reward": "🎶 Ein Lied erklingt für dich!",
+    "id": "m8esYKMkWN8"
+  },
+  {
+    "day": 16,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Woraus besteht ein Schneemann meist?",
+    "options": [
+      "Schnee",
+      "Sand",
+      "Blättern",
+      "Wolle"
+    ],
+    "correctIndex": 0,
+    "reward": "⛄ Dein Schneemann lächelt!",
+    "id": "uZHWxrpBdOw"
+  },
+  {
+    "day": 17,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welche Farbe haben viele klassische Weihnachtskugeln?",
+    "options": [
+      "Schwarz",
+      "Rot",
+      "Braun",
+      "Neonpink"
+    ],
+    "correctIndex": 1,
+    "reward": "🔴 Eine rote Kugel für deinen Baum!",
+    "id": "_cnnh0V-oss"
+  },
+  {
+    "day": 18,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was bedeutet das Wort „Advent“?",
+    "options": [
+      "Abschied",
+      "Ankunft",
+      "Aufbruch",
+      "Abenteuer"
+    ],
+    "correctIndex": 1,
+    "reward": "🕊️ Vorfreude auf die Ankunft!",
+    "id": "wVsIhajgfyw"
+  },
+  {
+    "day": 19,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Wie nennt man den 25. Dezember?",
+    "options": [
+      "1. Weihnachtstag",
+      "Silvester",
+      "Nikolaustag",
+      "Rosenmontag"
+    ],
+    "correctIndex": 0,
+    "reward": "🎉 Der 1. Weihnachtstag!",
+    "id": "civ0LlFC9cs"
+  },
+  {
+    "day": 20,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welches Gebäck ist typisch für Weihnachten?",
+    "options": [
+      "Stollen",
+      "Berliner",
+      "Croissant",
+      "Muffin"
+    ],
+    "correctIndex": 0,
+    "reward": "🍰 Ein Stück Stollen für dich!",
+    "id": "9YPgCuE-Tag"
+  },
+  {
+    "day": 21,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Welches Symbol steht oft auf der Spitze des Weihnachtsbaums?",
+    "options": [
+      "Ein Stern",
+      "Ein Auto",
+      "Ein Fisch",
+      "Ein Pilz"
+    ],
+    "correctIndex": 0,
+    "reward": "⭐ Dein Stern strahlt hell!",
+    "id": "Lk5q9Q4c3xE"
+  },
+  {
+    "day": 22,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was trinkt man in der kalten Jahreszeit gern?",
+    "options": [
+      "Heiße Schokolade",
+      "Eistee",
+      "Limonade",
+      "Milchshake"
+    ],
+    "correctIndex": 0,
+    "reward": "☕ Eine Tasse Kakao wärmt dich!",
+    "id": "I7nWDsXH_Gs"
+  },
+  {
+    "day": 23,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was fällt im Winter oft vom Himmel?",
+    "options": [
+      "Schnee",
+      "Blüten",
+      "Sand",
+      "Muscheln"
+    ],
+    "correctIndex": 0,
+    "reward": "❄️ Eine Schneeflocke landet auf deiner Nase!",
+    "id": "SyUFecfjL7Q"
+  },
+  {
+    "day": 24,
+    "type": "mc",
+    "placeholder": true,
+    "question": "Was wünscht man traditionell zu Weihnachten?",
+    "options": [
+      "Frohe Weihnachten!",
+      "Guten Rutsch!",
+      "Frohe Ostern!",
+      "Schönen Urlaub!"
+    ],
+    "correctIndex": 0,
+    "reward": "🎄 Frohe Weihnachten! Du hast alle Türchen gelöst!",
+    "id": "L9xyJSmXmtc"
+  }
+]
