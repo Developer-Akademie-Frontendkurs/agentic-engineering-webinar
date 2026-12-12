@@ -17,7 +17,6 @@ import {
   setStatus,
   showLoadError,
   hideLoadError,
-  celebrate,
 } from './ui.js';
 
 const PROGRESS_ID = '1';
@@ -110,8 +109,7 @@ function sameProgress(server, merged) {
 function handleSolved(day) {
   state = { ...state, solvedDays: markSolved(state.solvedDays, day) };
   writeLocalState(state);
-  renderCalendar(state, questions, day);
-  celebrate(day);
+  renderCalendar(state, questions);
   showBanner(nextOpenDay(state.solvedDays));
   focusBanner();
   persist();
