@@ -80,11 +80,11 @@ export function renderCalendar(state, questions, justSolvedDay = null) {
 
     door.append(
       createElement('span', 'door__number', String(day), true),
-      createElement('span', 'door__face', isSolved ? '✅' : isOpen ? '✨' : '🔒', true),
+      createElement('span', 'door__face', isSolved ? '✅' : '🔒', true),
       createElement(
         'span',
         'door__reward',
-        isSolved ? (question?.reward ?? 'Geschafft!') : isOpen ? 'Jetzt spielen' : '',
+        isSolved ? (question?.reward ?? 'Geschafft!') : '',
         true,
       ),
     );

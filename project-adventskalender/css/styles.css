@@ -204,19 +204,9 @@ body::before {
 }
 
 .door--open {
-  border-color: #ffe9a8;
-  background: linear-gradient(150deg, var(--gold), var(--gold-deep));
-  color: #2c1500;
-  animation: open-glow 2.2s ease-in-out infinite alternate;
-}
-
-@keyframes open-glow {
-  from {
-    box-shadow: 0 8px 20px rgba(255, 159, 28, 0.25);
-  }
-  to {
-    box-shadow: 0 8px 30px rgba(255, 201, 60, 0.6);
-  }
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--locked-text);
 }
 
 .door--solved {

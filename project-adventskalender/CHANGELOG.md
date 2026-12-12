@@ -2,6 +2,10 @@
 
 ## [12.12.2026]
 
+- Das nächste Türchen wird nicht mehr optisch hervorgehoben: Es sieht aus wie die verriegelten Türchen, die Weiterführung erfolgt über das Banner
+
+## [12.12.2026]
+
 - Epic 1 umgesetzt: 24er-Kalender mit gemischter Anordnung, sequenzieller Freischaltung und Multiple-Choice-Quiz
 - Türchen öffnen sich mit Belohnung, Weiterführungs-Banner und verspielt-kindlichem Design inklusive Animationen
 - Fortschritt wird über json-server gespeichert; bei Verbindungsabbrüchen sammelt die App ihn lokal und gleicht ihn später ab
