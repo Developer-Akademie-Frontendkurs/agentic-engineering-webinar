@@ -403,6 +403,32 @@ h1 {
 .quiz::backdrop {
   background: rgba(3, 5, 12, 0.72);
   backdrop-filter: blur(6px);
+  animation: backdropIn 0.18s ease-out;
+}
+
+.quiz[open],
+.finale[open] {
+  animation: dialogIn 0.18s ease-out;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .quiz__inner {
@@ -456,6 +482,10 @@ h1 {
 .quiz__options {
   display: grid;
   gap: 10px;
+}
+
+.quiz__options:empty {
+  display: none;
 }
 
 .option {
@@ -527,6 +557,18 @@ h1 {
   background: linear-gradient(180deg, rgba(245, 185, 66, 0.16), rgba(245, 185, 66, 0.05));
   border: 1px solid rgba(245, 185, 66, 0.35);
   border-radius: var(--radius-sm);
+  animation: rewardIn 0.24s ease-out;
+}
+
+@keyframes rewardIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .quiz__reward-text {
@@ -554,6 +596,10 @@ h1 {
 .button:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .button--ghost {
@@ -597,7 +643,11 @@ h1 {
   .fuse--ready .fuse__tip,
   .fuse--ready .fuse__spark,
   .finale__greeting,
-  .finale__content {
+  .finale__content,
+  .quiz[open],
+  .finale[open],
+  .quiz::backdrop,
+  .quiz__reward {
     animation: none;
   }
 
@@ -746,13 +796,14 @@ h1 {
 }
 
 .speedclick__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 18px 10px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
   border: 1px solid var(--border);
@@ -782,10 +833,30 @@ h1 {
   border-color: var(--success);
 }
 
+.speedclick__item--done::after,
+.speedclick__item--wrong::after {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.speedclick__item--done::after {
+  content: "✓";
+  color: #08130c;
+}
+
 .speedclick__item--wrong {
   color: var(--danger);
   border-color: rgba(255, 155, 143, 0.65);
   background: rgba(255, 155, 143, 0.1);
+}
+
+.speedclick__item--wrong::after {
+  content: "✕";
+  color: var(--danger);
 }
 
 .speedclick__icon {
