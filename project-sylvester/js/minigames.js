@@ -668,7 +668,7 @@ const Minigames = (() => {
         startAttempt();
         ignite.focus();
       });
-      root.appendChild(retry);
+      actions.appendChild(retry);
       retry.focus();
     }
 

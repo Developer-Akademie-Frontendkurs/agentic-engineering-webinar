@@ -608,6 +608,13 @@ h1 {
   transform: translateY(0) scale(0.98);
 }
 
+.button:disabled {
+  cursor: default;
+  opacity: 0.45;
+  filter: none;
+  transform: none;
+}
+
 .button--ghost {
   color: var(--muted);
   background: transparent;
@@ -801,6 +808,15 @@ h1 {
   outline-offset: 3px;
 }
 
+.switch__input:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.switch__input:disabled + .switch__label {
+  opacity: 0.6;
+}
+
 .speedclick__items {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -935,6 +951,14 @@ h1 {
   outline-offset: 3px;
 }
 
+.memory__card:hover:not(:disabled):not(.memory__card--matched) {
+  border-color: rgba(245, 185, 66, 0.55);
+}
+
+.memory__card:hover:not(:disabled):not(.memory__card--matched) .memory__face--back {
+  filter: brightness(1.12);
+}
+
 .memory__card:disabled {
   cursor: default;
 }
@@ -962,6 +986,7 @@ h1 {
 }
 
 .memory__face--front {
+  font-size: 2.25rem;
   background: rgba(255, 255, 255, 0.06);
   transform: rotateY(180deg);
 }
@@ -1103,6 +1128,10 @@ h1 {
 
   .memory__face--back {
     font-size: 1rem;
+  }
+
+  .memory__face--front {
+    font-size: 1.85rem;
   }
 }
 
