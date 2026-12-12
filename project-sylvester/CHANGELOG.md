@@ -23,3 +23,5 @@
 - Funken-Burst auf der gezündeten Stufe, Rauch/Puls bei Blindgängern und ein einmaliges Aufleuchten gefundener Memory-Paare
 - Der Hintergrund wird mit dem Fortschritt wärmer (Himmel, Sterne, Glühen); kurze Übergänge für Dialog, Belohnung und Fortschrittszähler
 - Bei reduzierter Bewegung entfallen Partikel und Puls-Animationen, der Fortschritt bleibt farblich sichtbar
+- Schlägt das Speichern nach dem Schließen eines Rätsels fehl, meldet die Seite den Fehler sichtbar und setzt die Stufe zurück, statt Fortschritt vorzutäuschen
+- Im Speedclick landet der Tastaturfokus direkt auf dem ersten Funken statt auf dem Schalter „Ohne Zeitdruck"

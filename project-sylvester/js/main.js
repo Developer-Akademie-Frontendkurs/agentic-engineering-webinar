@@ -212,6 +212,7 @@ const App = (() => {
         enterGame(active);
       } else {
         activeId = null;
+        storeActiveId(null);
         showProfiles();
       }
     } catch (requestError) {
@@ -231,6 +232,11 @@ const App = (() => {
     switchProfileButton.addEventListener("click", showProfiles);
     soundToggle.addEventListener("click", () => Sound.toggle());
     window.addEventListener("soundchange", paintSoundToggle);
+    window.addEventListener("saveerror", (event) => {
+      if (event.detail && event.detail.message) {
+        showSaveError(event.detail.message);
+      }
+    });
     quizDialog.addEventListener("close", handleQuizClose);
     window.addEventListener("storage", handleStorage);
 

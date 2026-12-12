@@ -141,6 +141,7 @@ const Render = (() => {
       counterHandle = null;
     }
     animatedCount = null;
+    lastAnnounced = null;
     paintBackground(0, 0);
   }
 
