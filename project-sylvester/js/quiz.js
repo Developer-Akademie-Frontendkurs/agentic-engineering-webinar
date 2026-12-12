@@ -12,6 +12,7 @@ const Quiz = (() => {
   let currentStage = null;
   let justCompleted = false;
   let saving = false;
+  let solvedStage = null;
 
   function resetFeedback() {
     feedback.textContent = "";
@@ -86,11 +87,18 @@ const Quiz = (() => {
     reward.hidden = false;
     continueButton.textContent = continueLabel();
     continueButton.focus();
+    solvedStage = stage;
+    Sound.play("success");
     return true;
   }
 
   function handleWrong(message) {
     setFeedback(message, "error");
+    feedback.classList.remove("quiz__feedback--pulse");
+    // Restart the pulse animation even for repeated misses.
+    void feedback.offsetWidth;
+    feedback.classList.add("quiz__feedback--pulse");
+    Sound.play("wrong");
   }
 
   function renderMc(stage) {
@@ -100,6 +108,7 @@ const Quiz = (() => {
       button.className = "option";
       button.textContent = option;
       button.addEventListener("click", () => {
+        Sound.play("ui");
         if (index === stage.correctIndex) {
           body.children[index].classList.add("option--correct");
           handleCorrect();
@@ -120,6 +129,7 @@ const Quiz = (() => {
     }
 
     currentStage = stage;
+    solvedStage = null;
 
     stageLabel.textContent = stage.fuseLabel;
     title.textContent = stage.question;
@@ -150,6 +160,7 @@ const Quiz = (() => {
 
   function openSolved(stage) {
     currentStage = stage;
+    solvedStage = null;
 
     Minigames.cleanup();
     stageLabel.textContent = stage.fuseLabel;
@@ -178,5 +189,19 @@ const Quiz = (() => {
     return value;
   }
 
-  return { open, openSolved, close, handleClose, consumeJustCompleted };
+  // The stage solved in the dialog that just closed; used to anchor the burst.
+  function consumeSolvedStage() {
+    const value = solvedStage;
+    solvedStage = null;
+    return value;
+  }
+
+  return {
+    open,
+    openSolved,
+    close,
+    handleClose,
+    consumeJustCompleted,
+    consumeSolvedStage,
+  };
 })();
