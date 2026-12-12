@@ -1,0 +1,78 @@
+<div class="snow" aria-hidden="true">
+  @for (flake of snowflakes; track $index) {
+    <span
+      class="snowflake"
+      [style.left.%]="flake.left"
+      [style.width.px]="flake.size"
+      [style.height.px]="flake.size"
+      [style.animation-delay.s]="flake.delay"
+      [style.animation-duration.s]="flake.duration"
+      [style.--drift]="flake.drift"
+    ></span>
+  }
+</div>
+
+<div class="page">
+  <header class="hero">
+    <p class="hero__eyebrow">24 Türchen · 24 kleine Freuden</p>
+    <h1>Adventskalender</h1>
+    <p class="hero__lead">
+      Öffne jeden Tag ein Türchen, löse seine weihnachtliche Aufgabe und sammle
+      kleine Belohnungen – bis am 24. das große Finale wartet.
+    </p>
+
+    <div class="hero__status">
+      <p class="progress-pill" aria-live="polite">
+        <strong>{{ progress.solvedCount() }}</strong>
+        von {{ progress.totalDays }} Türchen geöffnet
+      </p>
+      <button
+        type="button"
+        class="button button--ghost"
+        [disabled]="progress.solvedCount() === 0"
+        (click)="openReset()"
+      >
+        Fortschritt zurücksetzen
+      </button>
+    </div>
+  </header>
+
+  <main class="calendar-section">
+    <app-calendar />
+  </main>
+
+  <footer class="site-footer">
+    Ein Türchen pro Tag – oder alle auf einmal. Dein Fortschritt bleibt gespeichert.
+  </footer>
+</div>
+
+<dialog
+  #resetDialogRef
+  class="confirm-dialog"
+  aria-labelledby="reset-title"
+  (cancel)="onResetCancel($event)"
+  (click)="closeReset()"
+>
+  <div class="confirm-dialog__panel" (click)="$event.stopPropagation()">
+    <p class="confirm-dialog__eyebrow">Neustart</p>
+    <h2 id="reset-title">Fortschritt zurücksetzen?</h2>
+    <p>
+      Alle geöffneten Türchen werden wieder verriegelt und deine Belohnungen
+      verschwinden. Das lässt sich nicht rückgängig machen.
+    </p>
+
+    <div class="confirm-dialog__actions">
+      <button
+        #cancelButtonRef
+        type="button"
+        class="button button--ghost"
+        (click)="closeReset()"
+      >
+        Abbrechen
+      </button>
+      <button type="button" class="button button--danger" (click)="confirmReset()">
+        Ja, zurücksetzen
+      </button>
+    </div>
+  </div>
+</dialog>

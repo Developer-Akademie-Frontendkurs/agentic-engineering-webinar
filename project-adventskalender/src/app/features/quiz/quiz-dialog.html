@@ -1,0 +1,96 @@
+<dialog
+  #dialogRef
+  class="quiz"
+  aria-labelledby="quiz-title"
+  (cancel)="onCancel($event)"
+  (click)="close()"
+>
+  <div class="quiz__panel" [class.quiz__panel--shake]="shaking()" (click)="$event.stopPropagation()">
+    <p class="visually-hidden" role="status" aria-live="polite">{{ announcement() }}</p>
+    <button type="button" class="quiz__close" aria-label="Schließen" (click)="close()">×</button>
+
+    @if (day(); as currentDay) {
+      @if (isSolved()) {
+        @if (reward(); as currentReward) {
+          <div class="quiz__reward">
+            <span class="quiz__reward-emoji" aria-hidden="true">{{ currentReward.emoji }}</span>
+            <p class="quiz__eyebrow">Türchen {{ currentDay }}</p>
+            <h2 id="quiz-title">Geschafft!</h2>
+            <p class="quiz__reward-text">{{ currentReward.text }}</p>
+
+            <div class="quiz__actions">
+              @if (currentDay < totalDays) {
+                <button
+                  #continueButton
+                  type="button"
+                  class="button button--primary"
+                  (click)="continueToNextDay()"
+                >
+                  Weiter zu Türchen {{ currentDay + 1 }}
+                </button>
+              }
+              <button
+                #closeRewardButton
+                type="button"
+                class="button button--ghost"
+                (click)="close()"
+              >
+                Schließen
+              </button>
+            </div>
+          </div>
+        }
+      } @else if (mcQuestion(); as currentQuestion) {
+        <div class="quiz__question">
+          <p class="quiz__eyebrow">Türchen {{ currentDay }}</p>
+          <h2 id="quiz-title">Weihnachtsfrage</h2>
+
+          <fieldset class="quiz__fieldset">
+            <legend class="quiz__question-text">{{ currentQuestion.question }}</legend>
+
+            @for (option of currentQuestion.options; track $index) {
+              <label class="quiz__option" [class.quiz__option--selected]="selectedIndex() === $index">
+                <input
+                  type="radio"
+                  name="quiz-answer"
+                  [value]="$index"
+                  [checked]="selectedIndex() === $index"
+                  (change)="selectOption($index)"
+                />
+                <span>{{ option }}</span>
+              </label>
+            }
+          </fieldset>
+
+          @if (hintVisible()) {
+            <p class="quiz__hint">
+              <span aria-hidden="true">💡</span>
+              {{ currentQuestion.hint }}
+            </p>
+          } @else if (hintAvailable()) {
+            <button
+              type="button"
+              class="button button--ghost quiz__hint-button"
+              (click)="showHint()"
+            >
+              Hinweis anzeigen
+            </button>
+          }
+
+          <div class="quiz__actions">
+            <button
+              type="button"
+              class="button button--primary"
+              [disabled]="selectedIndex() === null"
+              (click)="submit()"
+            >
+              Antwort prüfen
+            </button>
+          </div>
+
+          <p class="quiz__status">{{ statusMessage() }}</p>
+        </div>
+      }
+    }
+  </div>
+</dialog>

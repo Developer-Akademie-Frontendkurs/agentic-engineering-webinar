@@ -1,0 +1,45 @@
+<div class="calendar-frame">
+  <div
+    class="calendar-grid"
+    role="group"
+    aria-label="Adventskalender mit 24 Türchen"
+  >
+    @for (door of doors(); track door.day) {
+      <button
+        type="button"
+        class="door"
+        [class.door--solved]="door.state === 'solved'"
+        [class.door--open]="door.state === 'open'"
+        [class.door--locked]="door.state === 'locked'"
+        [class.door--wide]="door.shape === 'wide'"
+        [class.door--tall]="door.shape === 'tall'"
+        [class.door--big]="door.shape === 'big'"
+        [id]="'door-' + door.day"
+        [disabled]="door.state === 'locked'"
+        [attr.aria-label]="door.ariaLabel"
+        [style.--door-col]="door.column"
+        [style.--door-row]="door.row"
+        (click)="openDoor(door.day)"
+      >
+        <span class="door__back" aria-hidden="true">
+          <span class="door__reward-emoji">{{ door.rewardEmoji }}</span>
+          <span class="door__back-number">{{ door.day }}</span>
+          <span class="door__check">✓</span>
+        </span>
+
+        <span class="door__flap" aria-hidden="true">
+          <span class="door__number">{{ door.day }}</span>
+          <span class="door__mark">
+            @if (door.state === 'locked') {
+              🔒
+            } @else if (door.state === 'open') {
+              <span class="door__badge">Offen</span>
+            }
+          </span>
+        </span>
+      </button>
+    }
+  </div>
+</div>
+
+<app-quiz-dialog (continueRequested)="focusNextDoor($event)" />
