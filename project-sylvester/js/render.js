@@ -2,6 +2,7 @@
 const Render = (() => {
   const battery = document.getElementById("battery");
   const progress = document.getElementById("progress");
+  const finaleButton = document.getElementById("finale-button");
 
   const STATE_LABELS = {
     locked: { icon: "🔒", text: "verriegelt" },
@@ -10,6 +11,7 @@ const Render = (() => {
   };
 
   function getStatus(stageNumber) {
+    if (!Schedule.isPlayable()) return "locked";
     if (GameState.isSolved(stageNumber)) return "solved";
     if (GameState.isReady(stageNumber)) return "ready";
     return "locked";
@@ -93,6 +95,8 @@ const Render = (() => {
 
     progress.textContent =
       GameState.solvedCount() + " von " + stages.length + " Stufen gezündet";
+
+    finaleButton.hidden = !GameState.isComplete() || !Schedule.isPlayable();
 
     const readyStage = battery.querySelector(".stage--ready");
     if (readyStage) {

@@ -21,6 +21,9 @@
       </p>
       <div class="header-actions">
         <p id="progress" class="progress" aria-live="polite">0 von 12 Stufen gezündet</p>
+        <button id="finale-button" class="button button--ghost" type="button" hidden>
+          Finale ansehen
+        </button>
         <button id="reset-button" class="button button--ghost" type="button">
           Fortschritt zurücksetzen
         </button>
@@ -38,6 +41,14 @@
         <code>npx json-server project-sylvester/backend/db.json</code>
         <p>Danach hier erneut versuchen.</p>
         <button id="retry-button" class="button" type="button">Erneut versuchen</button>
+      </section>
+
+      <section id="schedule-notice" class="notice notice--locked" hidden>
+        <h2>Noch nicht so weit</h2>
+        <p id="schedule-notice-text"></p>
+        <p class="notice__hint">
+          Die Batterie lässt sich am 31.12. und am 1.1. ganztägig zünden.
+        </p>
       </section>
 
       <section id="battery-wrap" class="battery-wrap" hidden>
@@ -74,11 +85,43 @@
       </div>
     </dialog>
 
+    <dialog id="finale-dialog" class="finale" aria-labelledby="finale-greeting">
+      <canvas id="finale-canvas" class="finale__canvas" aria-hidden="true"></canvas>
+      <div class="finale__content">
+        <p class="finale__eyebrow">12 von 12 Lunten gezündet</p>
+        <h2 id="finale-greeting" class="finale__greeting" tabindex="-1">
+          Frohes neues Jahr!
+        </h2>
+        <p class="finale__subline">
+          Die ganze Batterie brennt — der Himmel gehört heute Nacht euch.
+        </p>
+        <div class="finale__actions">
+          <button id="finale-replay" class="button" type="button">
+            Nochmal spielen
+          </button>
+          <button id="finale-close" class="button button--ghost" type="button">
+            Schließen
+          </button>
+          <button
+            id="finale-sound"
+            class="button button--ghost"
+            type="button"
+            aria-pressed="false"
+          >
+            Ton einschalten
+          </button>
+        </div>
+      </div>
+    </dialog>
+
     <script src="js/config.js"></script>
+    <script src="js/schedule.js"></script>
     <script src="js/api.js"></script>
     <script src="js/state.js"></script>
     <script src="js/render.js"></script>
+    <script src="js/minigames.js"></script>
     <script src="js/quiz.js"></script>
+    <script src="js/finale.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>
