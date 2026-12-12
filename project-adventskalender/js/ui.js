@@ -1,5 +1,7 @@
 import { nextOpenDay } from './state.js';
 
+const WIDE_DAYS = new Set([3, 8, 14, 20]);
+
 const doorGrid = document.getElementById('door-grid');
 const quizDialog = document.getElementById('quiz-dialog');
 const quizKicker = document.getElementById('quiz-kicker');
@@ -54,7 +56,7 @@ export function initUi(handlers = {}) {
   banner.addEventListener('click', handleBannerClick);
 }
 
-export function renderCalendar(state, questions) {
+export function renderCalendar(state, questions, justSolvedDay = null) {
   questionsByDay = new Map(questions.map((question) => [question.day, question]));
   const solved = new Set(state.solvedDays);
   const openDay = nextOpenDay(state.solvedDays);
@@ -70,6 +72,9 @@ export function renderCalendar(state, questions) {
     door.className = 'door';
     door.dataset.day = String(day);
     door.classList.add(isSolved ? 'door--solved' : isOpen ? 'door--open' : 'door--locked');
+    if (day === 24) door.classList.add('door--finale');
+    if (WIDE_DAYS.has(day)) door.classList.add('door--wide');
+    if (day === justSolvedDay) door.classList.add('door--just-solved');
     if (!isSolved && !isOpen) door.setAttribute('aria-disabled', 'true');
     door.setAttribute('aria-label', doorLabel(day, isSolved, isOpen, question));
 
@@ -141,6 +146,28 @@ export function showLoadError(message) {
 export function hideLoadError() {
   errorPanel.hidden = true;
   loading.hidden = false;
+}
+
+export function celebrate(day) {
+  if (prefersReducedMotion()) return;
+
+  const door = doorGrid.querySelector(`.door[data-day="${day}"]`);
+  const rect = door?.getBoundingClientRect();
+  const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+  const originY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+  const emojis = ['🎉', '⭐', '❄️', '🎁', '✨'];
+
+  for (let index = 0; index < 12; index += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.textContent = emojis[index % emojis.length];
+    piece.style.left = `${originX + (Math.random() - 0.5) * 160}px`;
+    piece.style.top = `${originY}px`;
+    piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
+    piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 360}deg`);
+    piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    document.body.append(piece);
+  }
 }
 
 function handleDoorClick(event) {
