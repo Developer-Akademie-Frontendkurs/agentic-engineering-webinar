@@ -2,6 +2,12 @@
 
 ## [12.12.2026]
 
+- Mehr Bewegung im Kalender: Türchen fliegen gestaffelt ein, ein Ring und ein Belohnungs-Pop markieren das Lösen, Dialoge und Antwortoptionen erscheinen animiert, das Banner pulsiert kurz
+- Zweite, langsamere Schneeschicht und lebendigeres Konfetti
+- Reduzierte Bewegung (`prefers-reduced-motion`) schaltet alle Effekte weiterhin automatisch ab
+
+## [12.12.2026]
+
 - Das nächste Türchen wird nicht mehr optisch hervorgehoben: Es sieht aus wie die verriegelten Türchen, die Weiterführung erfolgt über das Banner
 
 ## [12.12.2026]

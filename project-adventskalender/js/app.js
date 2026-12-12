@@ -38,7 +38,7 @@ async function boot() {
   try {
     questions = await loadQuestions();
     state = await resolveState();
-    renderCalendar(state, questions);
+    renderCalendar(state, questions, null, true);
     if (!online) {
       setStatus('Offline – Fortschritt wird beim nächsten Start abgeglichen.');
     }
@@ -120,7 +120,7 @@ function handleSolved(day) {
 function handleReset() {
   state = { ...state, solvedDays: [] };
   writeLocalState(state);
-  renderCalendar(state, questions);
+  renderCalendar(state, questions, null, true);
   hideBanner();
   persist();
 }

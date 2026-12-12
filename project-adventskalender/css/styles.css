@@ -54,6 +54,21 @@ body::before {
   animation: snow-drift 22s linear infinite;
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20% 0 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.4) 0 1.2px, transparent 2.2px);
+  background-size: 240px 240px, 300px 300px;
+  background-position: 20px 60px, 120px 10px;
+  animation: snow-drift 34s linear infinite reverse;
+}
+
 @keyframes snow-drift {
   to {
     transform: translateY(160px);
@@ -94,6 +109,21 @@ body::before {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   letter-spacing: 0.02em;
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.site-header h1 span {
+  display: inline-block;
+  animation: emoji-sway 3.2s ease-in-out infinite;
+}
+
+@keyframes emoji-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-4px);
+  }
 }
 
 .subtitle {
@@ -178,14 +208,29 @@ body::before {
   color: var(--cream);
   font: inherit;
   cursor: pointer;
-  overflow: hidden;
   box-shadow: var(--shadow-door);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .door:hover:not([aria-disabled="true"]) {
-  transform: translateY(-3px) scale(1.02);
+  transform: translateY(-3px) rotate(-1deg) scale(1.02);
   filter: brightness(1.06);
+}
+
+.door--in {
+  animation: door-in 0.5s ease backwards;
+  animation-delay: calc(var(--index, 0) * 22ms);
+}
+
+@keyframes door-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .door[aria-disabled="true"] {
@@ -251,6 +296,38 @@ body::before {
   }
 }
 
+.door--just-solved::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: calc(var(--radius-md) + 6px);
+  pointer-events: none;
+  animation: burst-ring 0.6s ease-out forwards;
+}
+
+@keyframes burst-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.door--just-solved .door__reward {
+  animation: reward-pop 0.5s 0.15s ease backwards;
+}
+
+@keyframes reward-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+}
+
 .door__number {
   position: absolute;
   top: 0.45rem;
@@ -293,6 +370,13 @@ body::before {
   color: #e8e0ff;
   font-size: 1.1rem;
   text-align: center;
+  animation: loading-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 .loading--error {
@@ -341,7 +425,16 @@ body::before {
   cursor: pointer;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
   transform: translateX(-50%);
-  animation: banner-in 0.3s ease;
+}
+
+.banner--enter {
+  animation: banner-in 0.3s ease, banner-pulse 2.4s ease-in-out 1.2s 2;
+}
+
+@keyframes banner-pulse {
+  50% {
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 0 0 7px rgba(255, 201, 60, 0.18);
+  }
 }
 
 @keyframes banner-in {
@@ -368,6 +461,27 @@ body::before {
 
 .dialog--small {
   width: min(440px, calc(100vw - 2rem));
+}
+
+.dialog[open] {
+  animation: dialog-in 0.25s ease;
+}
+
+.dialog[open]::backdrop {
+  animation: backdrop-in 0.2s ease;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .dialog::backdrop {
@@ -438,6 +552,19 @@ body::before {
   text-align: left;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  animation: option-in 0.25s ease backwards;
+  animation-delay: calc(var(--index, 0) * 45ms);
+}
+
+@keyframes option-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+.quiz-option:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .quiz-option:hover:not(:disabled) {
@@ -488,6 +615,11 @@ body::before {
   font: inherit;
   font-weight: 800;
   cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn--secondary {
@@ -517,19 +649,19 @@ body::before {
 .confetti {
   position: fixed;
   z-index: 30;
-  font-size: 1.5rem;
+  font-size: var(--size, 1.5rem);
   pointer-events: none;
-  animation: confetti-fall 0.9s ease-out forwards;
+  animation: confetti-fall var(--duration, 0.9s) ease-out forwards;
 }
 
 @keyframes confetti-fall {
   from {
     opacity: 1;
-    transform: translate(0, 0) rotate(0);
+    transform: translate(0, 0) rotate(0) scale(1);
   }
   to {
     opacity: 0;
-    transform: translate(var(--dx), 220px) rotate(var(--rot));
+    transform: translate(var(--dx), var(--fall, 220px)) rotate(var(--rot)) scale(1.15);
   }
 }
 

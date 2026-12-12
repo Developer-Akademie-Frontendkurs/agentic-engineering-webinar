@@ -56,13 +56,13 @@ export function initUi(handlers = {}) {
   banner.addEventListener('click', handleBannerClick);
 }
 
-export function renderCalendar(state, questions, justSolvedDay = null) {
+export function renderCalendar(state, questions, justSolvedDay = null, animateEntrance = false) {
   questionsByDay = new Map(questions.map((question) => [question.day, question]));
   const solved = new Set(state.solvedDays);
   const openDay = nextOpenDay(state.solvedDays);
   const fragment = document.createDocumentFragment();
 
-  for (const day of state.layout) {
+  for (const [index, day] of state.layout.entries()) {
     const question = questionsByDay.get(day);
     const isSolved = solved.has(day);
     const isOpen = !isSolved && day === openDay;
@@ -77,6 +77,10 @@ export function renderCalendar(state, questions, justSolvedDay = null) {
     if (day === justSolvedDay) door.classList.add('door--just-solved');
     if (!isSolved && !isOpen) door.setAttribute('aria-disabled', 'true');
     door.setAttribute('aria-label', doorLabel(day, isSolved, isOpen, question));
+    if (animateEntrance) {
+      door.classList.add('door--in');
+      door.style.setProperty('--index', String(index));
+    }
 
     door.append(
       createElement('span', 'door__number', String(day), true),
@@ -104,13 +108,20 @@ export function showBanner(day) {
     banner.textContent = `Türchen ${day} ist jetzt offen – hier geht's weiter!`;
     banner.dataset.target = String(day);
   }
+  revealBanner();
+}
+
+function revealBanner() {
   banner.hidden = false;
+  banner.classList.remove('banner--enter');
+  banner.getBoundingClientRect();
+  banner.classList.add('banner--enter');
 }
 
 export function showBannerMessage(text) {
   banner.textContent = text;
   delete banner.dataset.target;
-  banner.hidden = false;
+  revealBanner();
 }
 
 export function hideBanner() {
@@ -155,16 +166,19 @@ export function celebrate(day) {
   const rect = door?.getBoundingClientRect();
   const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
   const originY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
-  const emojis = ['🎉', '⭐', '❄️', '🎁', '✨'];
+  const emojis = ['🎉', '⭐', '❄️', '🎁', '✨', '🌟'];
 
-  for (let index = 0; index < 12; index += 1) {
+  for (let index = 0; index < 18; index += 1) {
     const piece = document.createElement('span');
     piece.className = 'confetti';
     piece.textContent = emojis[index % emojis.length];
-    piece.style.left = `${originX + (Math.random() - 0.5) * 160}px`;
-    piece.style.top = `${originY}px`;
-    piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
-    piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 360}deg`);
+    piece.style.left = `${originX + (Math.random() - 0.5) * 220}px`;
+    piece.style.top = `${originY + (Math.random() - 0.5) * 40}px`;
+    piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 240}px`);
+    piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 540}deg`);
+    piece.style.setProperty('--fall', `${240 + Math.random() * 140}px`);
+    piece.style.setProperty('--size', `${(0.9 + Math.random() * 0.9).toFixed(2)}rem`);
+    piece.style.setProperty('--duration', `${(0.8 + Math.random() * 0.6).toFixed(2)}s`);
     piece.addEventListener('animationend', () => piece.remove(), { once: true });
     document.body.append(piece);
   }
@@ -200,6 +214,7 @@ function openQuiz(day, question) {
       option.className = 'quiz-option';
       option.dataset.index = String(index);
       option.textContent = text;
+      option.style.setProperty('--index', String(index));
       return option;
     }),
   );
