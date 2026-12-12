@@ -1,0 +1,125 @@
+[
+  {
+    "stage": 1,
+    "type": "mc",
+    "question": "Welches Land feiert den Jahreswechsel traditionell als erstes?",
+    "options": ["Australien", "Neuseeland", "Kiribati (Line Islands)", "Fidschi"],
+    "correctIndex": 2,
+    "reward": "✨ Funke gezündet — Stufe 1 brennt!",
+    "fuseLabel": "Boden-Lunte"
+  },
+  {
+    "stage": 2,
+    "type": "mc",
+    "question": "Wie heißt der Brauch, bei dem man geschmolzenes Blei in Wasser gießt?",
+    "options": ["Wachsziehen", "Bleigießen", "Korkenlesen", "Glückswerfen"],
+    "correctIndex": 1,
+    "reward": "🔥 Die zweite Lunte zischt und brennt!",
+    "fuseLabel": "Lunte 2"
+  },
+  {
+    "stage": 3,
+    "type": "mc",
+    "question": "Was wünscht man sich im deutschsprachigen Raum traditionell kurz vor Mitternacht?",
+    "options": ["Frohe Ostern", "Guten Rutsch", "Schöne Ferien", "Guten Morgen"],
+    "correctIndex": 1,
+    "reward": "💫 Ein guter Rutsch — Stufe 3 ist gezündet!",
+    "fuseLabel": "Lunte 3"
+  },
+  {
+    "stage": 4,
+    "type": "mc",
+    "question": "Welches Tier gilt als klassischer Glücksbringer für das neue Jahr?",
+    "options": ["Katze", "Eule", "Fuchs", "Schwein"],
+    "correctIndex": 3,
+    "reward": "🍀 Glück gebunkert — Stufe 4 brennt!",
+    "fuseLabel": "Lunte 4"
+  },
+  {
+    "stage": 5,
+    "type": "mc",
+    "question": "Welche Farbe hat ein Glücksklee?",
+    "options": ["Rot", "Gelb", "Grün", "Blau"],
+    "correctIndex": 2,
+    "reward": "🌿 Kleeblatt gefunden — Lunte 5 zündet!",
+    "fuseLabel": "Lunte 5"
+  },
+  {
+    "stage": 6,
+    "type": "mc",
+    "question": "Wie viele Schläge zählt die Uhr traditionell bis Mitternacht herunter?",
+    "options": ["10", "12", "11", "24"],
+    "correctIndex": 1,
+    "reward": "🕛 Zwölf Schläge — Stufe 6 brennt!",
+    "fuseLabel": "Lunte 6"
+  },
+  {
+    "stage": 7,
+    "type": "mc",
+    "question": "Womit stößt man in Deutschland um Mitternacht traditionell an?",
+    "options": ["Mit Kaffee", "Mit Sekt", "Mit Milch", "Mit Apfelsaft"],
+    "correctIndex": 1,
+    "reward": "🥂 Prost! Lunte 7 ist gezündet!",
+    "fuseLabel": "Lunte 7"
+  },
+  {
+    "stage": 8,
+    "type": "mc",
+    "question": "Welches Feuerwerkselement steigt mit einem Zischen in den Himmel?",
+    "options": ["Wunderkerze", "Knallerbse", "Rakete", "Tischfeuerwerk"],
+    "correctIndex": 2,
+    "reward": "🚀 Rakete frei — Stufe 8 brennt!",
+    "fuseLabel": "Lunte 8"
+  },
+  {
+    "stage": 9,
+    "type": "mc",
+    "question": "Was steht in Deutschland zu Silvester oft auf dem Tisch?",
+    "options": ["Kürbissuppe", "Osterlamm", "Fondue oder Raclette", "Grünkohl mit Pinkel"],
+    "correctIndex": 2,
+    "reward": "🫕 Festmahl geschafft — Lunte 9 zündet!",
+    "fuseLabel": "Lunte 9"
+  },
+  {
+    "stage": 10,
+    "type": "mc",
+    "question": "Woher stammt der Name „Silvester“?",
+    "options": [
+      "Von einem Feuerwerkshersteller",
+      "Von Papst Silvester I.",
+      "Von einem römischen Kaiser",
+      "Von einem Glücksbringer"
+    ],
+    "correctIndex": 1,
+    "reward": "📜 Geschichte gelüftet — Stufe 10 brennt!",
+    "fuseLabel": "Lunte 10"
+  },
+  {
+    "stage": 11,
+    "type": "mc",
+    "question": "Was bedeutet der Wunsch „Guten Rutsch“?",
+    "options": [
+      "Eine schnelle Fahrt mit dem Schlitten",
+      "Ein besonders lautes Feuerwerk",
+      "Einen guten Start ins neue Jahr",
+      "Einen guten Rutsch beim Tanzen"
+    ],
+    "correctIndex": 2,
+    "reward": "🎿 Guter Rutsch — Lunte 11 zündet!",
+    "fuseLabel": "Lunte 11"
+  },
+  {
+    "stage": 12,
+    "type": "mc",
+    "question": "Was sollte das Feuerwerk zu Silvester ursprünglich bewirken?",
+    "options": [
+      "Die Ernte feiern",
+      "Böse Geister vertreiben",
+      "Den Frühling begrüßen",
+      "Die Sonne wecken"
+    ],
+    "correctIndex": 1,
+    "reward": "🎆 Die letzte Lunte brennt — die Batterie ist komplett!",
+    "fuseLabel": "Final-Lunte"
+  }
+]
