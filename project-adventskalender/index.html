@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digitaler Adventskalender mit 24 weihnachtlichen Quizfragen.">
+  <meta name="theme-color" content="#241a5c">
+  <title>Adventskalender-Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#door-grid">Direkt zum Kalender</a>
+
+  <header class="site-header">
+    <div class="site-header__text">
+      <h1><span aria-hidden="true">🎄</span> Adventskalender</h1>
+      <p class="subtitle">Löse ein Türchen nach dem anderen – bis zum großen 24.</p>
+    </div>
+    <div class="site-header__actions">
+      <span id="sync-status" class="status-chip" role="status" aria-live="polite" hidden></span>
+      <button id="reset-button" class="icon-button" type="button" aria-label="Fortschritt zurücksetzen" title="Fortschritt zurücksetzen">
+        <span aria-hidden="true">🔄</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="calendar-wrap">
+    <div id="loading" class="loading" role="status">Einen Moment …</div>
+
+    <div id="load-error" class="error-panel" hidden>
+      <h2>Ho ho … da klemmt was.</h2>
+      <p id="load-error-text">Die Aufgaben konnten nicht geladen werden.</p>
+      <button id="retry-button" class="btn btn--secondary" type="button">Erneut versuchen</button>
+    </div>
+
+    <div id="door-grid" class="door-grid" tabindex="-1" hidden></div>
+  </main>
+
+  <button id="banner" class="banner" type="button" aria-live="polite" hidden></button>
+
+  <dialog id="quiz-dialog" class="dialog" aria-labelledby="quiz-title">
+    <div class="dialog__inner">
+      <button type="button" class="dialog__close" data-quiz-close aria-label="Schließen">
+        <span aria-hidden="true">✕</span>
+      </button>
+      <p class="dialog__kicker" id="quiz-kicker"></p>
+      <h2 class="dialog__title" id="quiz-title"></h2>
+      <div class="quiz-options" id="quiz-options"></div>
+      <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="dialog dialog--small" aria-labelledby="reset-title">
+    <div class="dialog__inner">
+      <h2 class="dialog__title" id="reset-title">Wirklich alle Türchen zurücksetzen?</h2>
+      <p>Dein Fortschritt geht verloren. Die Anordnung der Türchen bleibt gleich.</p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--secondary" data-reset-cancel>Abbrechen</button>
+        <button type="button" class="btn btn--danger" id="reset-confirm">Ja, zurücksetzen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Dieser Adventskalender braucht JavaScript, damit sich die Türchen öffnen lassen. 🎄</p>
+  </noscript>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
