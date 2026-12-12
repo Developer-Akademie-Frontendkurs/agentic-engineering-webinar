@@ -47,6 +47,22 @@
       <p class="dialog__kicker" id="quiz-kicker"></p>
       <h2 class="dialog__title" id="quiz-title"></h2>
       <div class="quiz-options" id="quiz-options"></div>
+      <form class="text-answer" id="text-form" hidden>
+        <label for="text-input">Deine Antwort</label>
+        <div class="text-answer__row">
+          <input id="text-input" name="answer" type="text" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn btn--secondary">Prüfen</button>
+        </div>
+      </form>
+      <div class="game-panel" id="game-panel" hidden>
+        <p class="game-stats">
+          <span>Ziel: <strong id="game-goal"></strong></span>
+          <span>Zeit: <strong id="game-time"></strong></span>
+          <span>Treffer: <strong id="game-score"></strong></span>
+        </p>
+        <div class="game-area" id="game-area"></div>
+        <button type="button" class="btn btn--secondary" id="game-retry" hidden>Nochmal versuchen</button>
+      </div>
       <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
     </div>
   </dialog>

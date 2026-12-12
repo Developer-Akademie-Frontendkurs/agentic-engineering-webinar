@@ -1,4 +1,5 @@
-import { nextOpenDay } from './state.js';
+import { isCorrectTextAnswer } from './state.js';
+import { createMiniGame, createRealScheduler, gameConfigFor } from './minigame.js';
 
 const WIDE_DAYS = new Set([3, 8, 14, 20]);
 
@@ -8,6 +9,14 @@ const quizKicker = document.getElementById('quiz-kicker');
 const quizTitle = document.getElementById('quiz-title');
 const quizOptions = document.getElementById('quiz-options');
 const quizFeedback = document.getElementById('quiz-feedback');
+const textForm = document.getElementById('text-form');
+const textInput = document.getElementById('text-input');
+const gamePanel = document.getElementById('game-panel');
+const gameGoal = document.getElementById('game-goal');
+const gameTime = document.getElementById('game-time');
+const gameScore = document.getElementById('game-score');
+const gameArea = document.getElementById('game-area');
+const gameRetry = document.getElementById('game-retry');
 const resetDialog = document.getElementById('reset-dialog');
 const resetButton = document.getElementById('reset-button');
 const resetConfirm = document.getElementById('reset-confirm');
@@ -21,6 +30,8 @@ let questionsByDay = new Map();
 let currentQuestion = null;
 let currentDay = null;
 let resolving = false;
+let activeGame = null;
+const gameTargets = new Map();
 let callbacks = { onSolved: () => {}, onReset: () => {} };
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,9 +45,10 @@ function createElement(tag, className, text, ariaHidden) {
 }
 
 function doorLabel(day, solved, open, question) {
-  if (solved) return `Türchen ${day}, gelöst: ${question?.reward ?? 'Geschafft!'}`;
-  if (open) return `Türchen ${day}, jetzt spielbar`;
-  return `Türchen ${day}, verriegelt`;
+  const finale = day === 24 ? ', Finale' : '';
+  if (solved) return `Türchen ${day}${finale}, gelöst: ${question?.reward ?? 'Geschafft!'}`;
+  if (open) return `Türchen ${day}${finale}, jetzt spielbar`;
+  return `Türchen ${day}${finale}, verriegelt`;
 }
 
 export function initUi(handlers = {}) {
@@ -44,7 +56,13 @@ export function initUi(handlers = {}) {
 
   doorGrid.addEventListener('click', handleDoorClick);
   quizOptions.addEventListener('click', handleAnswerClick);
+  textForm.addEventListener('submit', handleTextSubmit);
+  gameArea.addEventListener('click', handleGameClick);
+  gameRetry.addEventListener('click', () => {
+    if (currentQuestion) startGame(currentQuestion);
+  });
   quizDialog.querySelector('[data-quiz-close]').addEventListener('click', () => quizDialog.close());
+  quizDialog.addEventListener('close', stopGame);
   resetButton.addEventListener('click', () => {
     if (!resetDialog.open) resetDialog.showModal();
   });
@@ -56,16 +74,17 @@ export function initUi(handlers = {}) {
   banner.addEventListener('click', handleBannerClick);
 }
 
-export function renderCalendar(state, questions, justSolvedDay = null, animateEntrance = false) {
+export function renderCalendar(state, questions, openDays, options = {}) {
+  const { justSolvedDay = null, animateEntrance = false } = options;
   questionsByDay = new Map(questions.map((question) => [question.day, question]));
   const solved = new Set(state.solvedDays);
-  const openDay = nextOpenDay(state.solvedDays);
+  const open = new Set(openDays);
   const fragment = document.createDocumentFragment();
 
   for (const [index, day] of state.layout.entries()) {
     const question = questionsByDay.get(day);
     const isSolved = solved.has(day);
-    const isOpen = !isSolved && day === openDay;
+    const isOpen = !isSolved && open.has(day);
 
     const door = document.createElement('button');
     door.type = 'button';
@@ -92,6 +111,9 @@ export function renderCalendar(state, questions, justSolvedDay = null, animateEn
         true,
       ),
     );
+    if (day === 24) {
+      door.append(createElement('span', 'door__star', '⭐', true));
+    }
     fragment.append(door);
   }
 
@@ -100,13 +122,12 @@ export function renderCalendar(state, questions, justSolvedDay = null, animateEn
   loading.hidden = true;
 }
 
-export function showBanner(day) {
-  if (day === null) {
-    banner.textContent = 'Alle Türchen gelöst 🎄';
+export function showBanner(text, targetDay = null) {
+  banner.textContent = text;
+  if (targetDay === null) {
     delete banner.dataset.target;
   } else {
-    banner.textContent = `Türchen ${day} ist jetzt offen – hier geht's weiter!`;
-    banner.dataset.target = String(day);
+    banner.dataset.target = String(targetDay);
   }
   revealBanner();
 }
@@ -119,26 +140,22 @@ function revealBanner() {
 }
 
 export function showBannerMessage(text) {
-  banner.textContent = text;
-  delete banner.dataset.target;
-  revealBanner();
+  showBanner(text);
 }
 
 export function hideBanner() {
   banner.hidden = true;
 }
 
-export function focusBanner() {
-  if (!banner.hidden) banner.focus({ preventScroll: true });
-}
-
-export function focusDoor(day) {
+export function focusDoor(day, { scroll = true } = {}) {
   const door = doorGrid.querySelector(`.door[data-day="${day}"]`);
   if (!door) return;
-  door.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'center',
-  });
+  if (scroll) {
+    door.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  }
   door.focus({ preventScroll: true });
 }
 
@@ -201,30 +218,77 @@ function handleDoorClick(event) {
 }
 
 function openQuiz(day, question) {
+  stopGame();
   currentDay = day;
   currentQuestion = question;
   resolving = false;
   quizKicker.textContent = `Türchen ${day}`;
   quizTitle.textContent = question.question;
   quizFeedback.textContent = '';
-  quizOptions.replaceChildren(
-    ...question.options.map((text, index) => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.className = 'quiz-option';
-      option.dataset.index = String(index);
-      option.textContent = text;
-      option.style.setProperty('--index', String(index));
-      return option;
-    }),
-  );
+  textInput.disabled = false;
+  gameRetry.hidden = true;
+
+  if (question.type === 'mc') {
+    showPanel('options');
+    quizOptions.replaceChildren(
+      ...question.options.map((text, index) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'quiz-option';
+        option.dataset.index = String(index);
+        option.textContent = text;
+        option.style.setProperty('--index', String(index));
+        return option;
+      }),
+    );
+    if (!quizDialog.open) quizDialog.showModal();
+    quizOptions.querySelector('.quiz-option')?.focus();
+    return;
+  }
+
+  if (question.type === 'text') {
+    showPanel('text');
+    textInput.value = '';
+    if (!quizDialog.open) quizDialog.showModal();
+    textInput.focus();
+    return;
+  }
+
+  showPanel('game');
   if (!quizDialog.open) quizDialog.showModal();
-  quizOptions.querySelector('.quiz-option')?.focus();
+  startGame(question);
+}
+
+function showPanel(panel) {
+  quizOptions.hidden = panel !== 'options';
+  textForm.hidden = panel !== 'text';
+  gamePanel.hidden = panel !== 'game';
+}
+
+function handleTextSubmit(event) {
+  event.preventDefault();
+  if (!currentQuestion || currentQuestion.type !== 'text' || resolving) return;
+
+  if (isCorrectTextAnswer(textInput.value, currentQuestion.answer)) {
+    resolving = true;
+    textInput.disabled = true;
+    quizFeedback.textContent = 'Richtig! 🎉';
+    const solvedDay = currentDay;
+    window.setTimeout(() => {
+      quizDialog.close();
+      callbacks.onSolved(solvedDay);
+    }, prefersReducedMotion() ? 50 : 450);
+    return;
+  }
+
+  quizFeedback.textContent = 'Das war leider nicht richtig. Versuch es noch einmal!';
+  textInput.select?.();
+  textInput.focus();
 }
 
 function handleAnswerClick(event) {
   const option = event.target.closest('.quiz-option');
-  if (!option || !currentQuestion || resolving) return;
+  if (!option || !currentQuestion || currentQuestion.type !== 'mc' || resolving) return;
 
   const index = Number(option.dataset.index);
   if (index === currentQuestion.correctIndex) {
@@ -245,6 +309,80 @@ function handleAnswerClick(event) {
   option.classList.add('quiz-option--wrong');
   option.disabled = true;
   quizFeedback.textContent = 'Das war leider nicht richtig. Versuch es noch einmal!';
+}
+
+function startGame(question) {
+  stopGame();
+  const config = gameConfigFor(question.type);
+  if (!config) return;
+
+  resolving = false;
+  quizFeedback.textContent = '';
+  gameRetry.hidden = true;
+  gameGoal.textContent = `mindestens ${config.minScore} Treffer`;
+  gameScore.textContent = '0';
+  gameTime.textContent = `${Math.round(config.durationMs / 1000)} s`;
+  gameArea.replaceChildren();
+
+  activeGame = createMiniGame({
+    ...config,
+    scheduler: createRealScheduler(),
+    onSpawn(id) {
+      const target = document.createElement('button');
+      target.type = 'button';
+      target.className = 'game-target';
+      target.dataset.targetId = String(id);
+      target.textContent = question.target ?? '⭐';
+      target.setAttribute('aria-label', 'Ziel treffen');
+      target.style.left = `${6 + Math.random() * 78}%`;
+      target.style.top = `${8 + Math.random() * 66}%`;
+      gameTargets.set(id, target);
+      gameArea.append(target);
+      target.focus({ preventScroll: true });
+    },
+    onRemove(id) {
+      const target = gameTargets.get(id);
+      if (target) target.remove();
+      gameTargets.delete(id);
+    },
+    onStats({ score, remainingMs }) {
+      gameScore.textContent = String(score);
+      gameTime.textContent = `${Math.ceil(remainingMs / 1000)} s`;
+    },
+    onFinish({ score, success }) {
+      activeGame = null;
+      gameTargets.clear();
+      gameArea.replaceChildren();
+      gameRetry.hidden = true;
+      if (success) {
+        resolving = true;
+        quizFeedback.textContent = 'Geschafft! 🎉';
+        const solvedDay = currentDay;
+        window.setTimeout(() => {
+          quizDialog.close();
+          callbacks.onSolved(solvedDay);
+        }, prefersReducedMotion() ? 50 : 650);
+        return;
+      }
+      quizFeedback.textContent = `Du hast ${score} Treffer geschafft – nötig sind ${config.minScore}. Versuch es noch einmal!`;
+      gameRetry.hidden = false;
+      gameRetry.focus();
+    },
+  });
+}
+
+function handleGameClick(event) {
+  const target = event.target.closest('.game-target');
+  if (!target || !activeGame) return;
+  activeGame.hit(Number(target.dataset.targetId));
+}
+
+function stopGame() {
+  activeGame?.stop();
+  activeGame = null;
+  gameTargets.clear();
+  gameArea.replaceChildren();
+  gameRetry.hidden = true;
 }
 
 function handleBannerClick() {

@@ -1,3 +1,5 @@
+import { getSeasonPhase } from './dateLock.js';
+
 export const TOTAL_DAYS = 24;
 
 export function normalizeDays(days) {
@@ -42,4 +44,44 @@ export function markSolved(solvedDays, day) {
 
 export function isComplete(solvedDays) {
   return normalizeDays(solvedDays).length === TOTAL_DAYS;
+}
+
+export function allUnsolvedDays(solvedDays) {
+  const solved = new Set(normalizeDays(solvedDays));
+  return Array.from({ length: TOTAL_DAYS }, (_, index) => index + 1)
+    .filter((day) => !solved.has(day));
+}
+
+/**
+ * Days the player may open right now, given the solved days and the date settings.
+ * Date lock off: plain sequential unlocking.
+ * Date lock on: day-gated until the 23rd, all open from the 24th, nothing off-season.
+ */
+export function computeOpenDays(solvedDays, dateSettings) {
+  if (!dateSettings.enabled) {
+    const next = nextOpenDay(solvedDays);
+    return next === null ? [] : [next];
+  }
+
+  const season = getSeasonPhase(dateSettings.today);
+  if (season.phase === 'offseason') return [];
+  if (season.phase === 'allOpen') return allUnsolvedDays(solvedDays);
+
+  const next = nextOpenDay(solvedDays);
+  return next !== null && next <= season.day ? [next] : [];
+}
+
+export function normalizeAnswer(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function isCorrectTextAnswer(input, expected) {
+  return normalizeAnswer(input) === normalizeAnswer(expected);
 }

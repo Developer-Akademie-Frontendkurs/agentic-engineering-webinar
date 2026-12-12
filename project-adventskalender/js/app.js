@@ -1,10 +1,12 @@
 import { loadQuestions, loadProgress, saveProgress } from './api.js';
 import { readLocalState, writeLocalState } from './storage.js';
+import { getSeasonPhase, readDateSettings } from './dateLock.js';
 import {
+  computeOpenDays,
   createLayout,
+  isComplete,
   isValidLayout,
   markSolved,
-  nextOpenDay,
   normalizeDays,
   unionDays,
 } from './state.js';
@@ -12,22 +14,24 @@ import {
   initUi,
   renderCalendar,
   showBanner,
-  focusBanner,
   hideBanner,
   setStatus,
   showLoadError,
   hideLoadError,
   celebrate,
+  focusDoor,
 } from './ui.js';
 
 const PROGRESS_ID = '1';
 
 let questions = [];
 let state = { solvedDays: [], layout: [] };
+let openDays = [];
 let online = true;
 let booting = false;
 let persistQueue = Promise.resolve();
 
+const dateSettings = readDateSettings();
 const retryButton = document.getElementById('retry-button');
 
 async function boot() {
@@ -38,7 +42,9 @@ async function boot() {
   try {
     questions = await loadQuestions();
     state = await resolveState();
-    renderCalendar(state, questions, null, true);
+    openDays = computeOpenDays(state.solvedDays, dateSettings);
+    renderCalendar(state, questions, openDays, { animateEntrance: true });
+    showLoadBanner();
     if (!online) {
       setStatus('Offline – Fortschritt wird beim nächsten Start abgeglichen.');
     }
@@ -49,6 +55,22 @@ async function boot() {
   } finally {
     booting = false;
   }
+}
+
+function showLoadBanner() {
+  if (isComplete(state.solvedDays)) {
+    showBanner('Alle Türchen gelöst 🎄');
+    return;
+  }
+  if (dateSettings.enabled && getSeasonPhase(dateSettings.today).phase === 'allOpen') {
+    showBanner('Ab heute sind alle Türchen offen.');
+    return;
+  }
+  if (openDays.length === 1) {
+    showBanner(`Türchen ${openDays[0]} ist jetzt offen – hier geht's weiter!`, openDays[0]);
+    return;
+  }
+  showBanner('Heute ist kein Türchen dran.');
 }
 
 async function resolveState() {
@@ -110,17 +132,19 @@ function sameProgress(server, merged) {
 function handleSolved(day) {
   state = { ...state, solvedDays: markSolved(state.solvedDays, day) };
   writeLocalState(state);
-  renderCalendar(state, questions, day);
+  openDays = computeOpenDays(state.solvedDays, dateSettings);
+  renderCalendar(state, questions, openDays, { justSolvedDay: day });
+  hideBanner();
+  focusDoor(day, { scroll: false });
   celebrate(day);
-  showBanner(nextOpenDay(state.solvedDays));
-  focusBanner();
   persist();
 }
 
 function handleReset() {
   state = { ...state, solvedDays: [] };
   writeLocalState(state);
-  renderCalendar(state, questions, null, true);
+  openDays = computeOpenDays(state.solvedDays, dateSettings);
+  renderCalendar(state, questions, openDays, { animateEntrance: true });
   hideBanner();
   persist();
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'advent-calendar-v1';
+const CACHE_NAME = 'advent-calendar-v2';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -8,6 +8,8 @@ const PRECACHE_URLS = [
   '/js/state.js',
   '/js/storage.js',
   '/js/ui.js',
+  '/js/dateLock.js',
+  '/js/minigame.js',
   '/data/questions.fallback.json',
 ];
 

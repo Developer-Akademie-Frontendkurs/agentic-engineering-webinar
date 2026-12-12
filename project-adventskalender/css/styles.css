@@ -359,6 +359,27 @@ body::after {
   -webkit-line-clamp: 2;
 }
 
+.door__star {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 201, 60, 0.9));
+  animation: star-glow 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes star-glow {
+  from {
+    opacity: 0.75;
+    transform: scale(0.95) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1) rotate(4deg);
+  }
+}
+
 .door--wide .door__reward,
 .door--finale .door__reward {
   font-size: clamp(0.72rem, 1.25vw, 1rem);
@@ -598,6 +619,96 @@ body::after {
   margin: 0.25rem 0 0;
   color: #7a1c46;
   font-weight: 700;
+}
+
+.text-answer {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.text-answer label {
+  color: #5a3c8a;
+  font-weight: 700;
+}
+
+.text-answer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.text-answer input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid #cdbcf3;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.text-answer input:focus-visible {
+  outline: 3px solid #7b4fd6;
+  outline-offset: 2px;
+}
+
+.game-panel {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.game-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.game-area {
+  position: relative;
+  height: clamp(220px, 40vh, 300px);
+  overflow: hidden;
+  border: 2px dashed #cdbcf3;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(123, 79, 214, 0.12), transparent 55%),
+    #f3edff;
+}
+
+.game-target {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  animation: target-in 0.18s ease;
+}
+
+.game-target:hover {
+  transform: scale(1.1);
+}
+
+.game-target:focus-visible {
+  outline: 3px solid #7b4fd6;
+  outline-offset: 2px;
+}
+
+@keyframes target-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 .dialog__actions {
