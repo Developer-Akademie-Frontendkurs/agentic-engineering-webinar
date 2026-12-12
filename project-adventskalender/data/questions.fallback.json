@@ -76,16 +76,10 @@
   },
   {
     "day": 6,
-    "type": "mc",
+    "type": "text",
     "placeholder": true,
     "question": "Wie heißt der 24. Dezember?",
-    "options": [
-      "Silvester",
-      "Heiligabend",
-      "Ostersonntag",
-      "Karneval"
-    ],
-    "correctIndex": 1,
+    "answer": "Heiligabend",
     "reward": "🕯️ Heiligabend ist nicht mehr weit!",
     "id": "fnyFn_x2mls"
   },
@@ -166,17 +160,11 @@
   },
   {
     "day": 12,
-    "type": "mc",
+    "type": "collect",
     "placeholder": true,
-    "question": "Was leuchtet am geschmückten Weihnachtsbaum?",
-    "options": [
-      "Regenschirme",
-      "Kerzen",
-      "Fußbälle",
-      "Gießkannen"
-    ],
-    "correctIndex": 1,
-    "reward": "✨ Dein Baum leuchtet wunderschön!",
+    "question": "Sammle 8 Sterne in 15 Sekunden!",
+    "target": "⭐",
+    "reward": "✨ Du hast die Sterne gefangen!",
     "id": "pX2ewhLz9Bo"
   },
   {
@@ -316,17 +304,11 @@
   },
   {
     "day": 22,
-    "type": "mc",
+    "type": "shooter",
     "placeholder": true,
-    "question": "Was trinkt man in der kalten Jahreszeit gern?",
-    "options": [
-      "Heiße Schokolade",
-      "Eistee",
-      "Limonade",
-      "Milchshake"
-    ],
-    "correctIndex": 0,
-    "reward": "☕ Eine Tasse Kakao wärmt dich!",
+    "question": "Triff 8 Christbaumkugeln in 20 Sekunden!",
+    "target": "🔴",
+    "reward": "🔴 Volltreffer! Alle Kugeln getroffen!",
     "id": "I7nWDsXH_Gs"
   },
   {

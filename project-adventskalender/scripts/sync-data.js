@@ -25,13 +25,21 @@ const days = new Set(questions.map((question) => question.day));
 if (days.size !== 24) fail('die Türchen-Nummern sind nicht eindeutig.');
 
 for (const question of questions) {
-  if (question.type !== 'mc' || !Array.isArray(question.options)) {
-    fail(`Türchen ${question.day} ist keine gültige Multiple-Choice-Frage.`);
-  }
-  if (!Number.isInteger(question.correctIndex)
-    || question.correctIndex < 0
-    || question.correctIndex >= question.options.length) {
-    fail(`Türchen ${question.day} hat einen ungültigen correctIndex.`);
+  if (question.type === 'mc') {
+    if (!Array.isArray(question.options)) {
+      fail(`Türchen ${question.day} hat keine Antwortoptionen.`);
+    }
+    if (!Number.isInteger(question.correctIndex)
+      || question.correctIndex < 0
+      || question.correctIndex >= question.options.length) {
+      fail(`Türchen ${question.day} hat einen ungültigen correctIndex.`);
+    }
+  } else if (question.type === 'text') {
+    if (typeof question.answer !== 'string' || question.answer.trim() === '') {
+      fail(`Türchen ${question.day} braucht eine Textantwort.`);
+    }
+  } else if (question.type !== 'collect' && question.type !== 'shooter') {
+    fail(`Türchen ${question.day} hat einen unbekannten Typ "${question.type}".`);
   }
 }
 

@@ -4,15 +4,27 @@ const PROGRESS_URL = '/progress/1';
 const QUESTIONS_CACHE_KEY = 'advent-calendar-questions-v1';
 
 function isValidQuestion(question) {
-  return Boolean(question)
-    && Number.isInteger(question.day)
-    && question.type === 'mc'
-    && typeof question.question === 'string'
-    && Array.isArray(question.options)
-    && question.options.length >= 2
-    && Number.isInteger(question.correctIndex)
-    && question.correctIndex >= 0
-    && question.correctIndex < question.options.length;
+  if (!question || !Number.isInteger(question.day) || question.day < 1 || question.day > 24) {
+    return false;
+  }
+  if (typeof question.question !== 'string' || question.question.trim() === '') {
+    return false;
+  }
+
+  if (question.type === 'mc') {
+    return Array.isArray(question.options)
+      && question.options.length >= 2
+      && Number.isInteger(question.correctIndex)
+      && question.correctIndex >= 0
+      && question.correctIndex < question.options.length;
+  }
+  if (question.type === 'text') {
+    return typeof question.answer === 'string' && question.answer.trim() !== '';
+  }
+  if (question.type === 'collect' || question.type === 'shooter') {
+    return true;
+  }
+  return false;
 }
 
 function isValidQuestionSet(data) {
