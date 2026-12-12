@@ -66,6 +66,18 @@
     <p class="noscript">Dieser Adventskalender braucht JavaScript, damit sich die Türchen öffnen lassen. 🎄</p>
   </noscript>
 
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var loading = document.getElementById('loading');
+        if (!loading) return;
+        loading.innerHTML = 'Diese Seite muss über den lokalen Server geöffnet werden. '
+          + 'Im Projektordner <code>npm run dev:adventskalender</code> starten und danach '
+          + '<a href="http://localhost:4173/">http://localhost:4173</a> aufrufen.';
+        loading.className = 'loading loading--error';
+      });
+    }
+  </script>
   <script type="module" src="/js/app.js"></script>
 </body>
 </html>
