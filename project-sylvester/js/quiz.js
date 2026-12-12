@@ -97,6 +97,7 @@ const Quiz = (() => {
       Minigames.render(body, stage, {
         onCorrect: handleCorrect,
         onWrong: handleWrong,
+        onRetry: resetFeedback,
       });
     } else {
       renderMc(stage);

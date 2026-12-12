@@ -23,8 +23,8 @@ const Finale = (() => {
   let frameHandle = null;
   let startedAt = 0;
   let lastSpawn = 0;
+  let lastFrameTime = 0;
   let spawning = true;
-  let hasPlayed = false;
   let soundEnabled = readSoundPreference();
   let audioContext = null;
 
@@ -121,13 +121,11 @@ const Finale = (() => {
 
     context.globalAlpha = 1;
     context.globalCompositeOperation = "source-over";
-
-    return width;
   }
   function frame(now) {
     const elapsed = now - startedAt;
-    const delta = Math.min((now - (frame.last || now)) / 1000, 0.05);
-    frame.last = now;
+    const delta = Math.min((now - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = now;
 
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -160,7 +158,7 @@ const Finale = (() => {
     context.fillStyle = "rgba(6, 8, 18, 1)";
     context.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
     startedAt = window.performance.now();
-    frame.last = startedAt;
+    lastFrameTime = startedAt;
     lastSpawn = 0;
     spawning = true;
     particles = [];
@@ -235,7 +233,6 @@ const Finale = (() => {
 
   function open() {
     if (dialog.open) return;
-    hasPlayed = true;
     paintSoundButton();
     document.documentElement.classList.add("no-scroll");
     dialog.showModal();
@@ -298,9 +295,5 @@ const Finale = (() => {
     });
   }
 
-  function hasPlayedFinale() {
-    return hasPlayed;
-  }
-
-  return { init, open, close, hasPlayedFinale };
+  return { init, open, close };
 })();

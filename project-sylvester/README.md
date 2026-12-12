@@ -14,11 +14,22 @@ Danach `project-sylvester/index.html` im Browser öffnen. Der Datenserver muss w
 ## Spielprinzip
 
 - Nur Stufe 1 ist zu Beginn zündbar; jede weitere Stufe wird erst nach Lösen der vorherigen freigeschaltet.
-- Ein Klick auf die bereite Stufe öffnet die Multiple-Choice-Frage.
+- Jede Stufe hat einen Aufgabentyp:
+  - **Multiple Choice** — eine von vier Antworten ist richtig.
+  - **Texteingabe** — Antwort eintippen; Groß-/Kleinschreibung, Leerzeichen und Umlaute werden tolerant verglichen.
+  - **Speedclick** — drei Funken in der vorgegebenen Reihenfolge anklicken. Tastaturbedienung (Tab/Enter/Leertaste) und der lokale Schalter „Ohne Zeitdruck" sind immer verfügbar.
 - **Richtig:** Stufe gilt als gezündet, Belohnung erscheint, nächste Stufe wird frei.
 - **Falsch:** „Blindgänger — versuch's noch mal!", die Stufe bleibt bereit.
 - Gezündete Stufen bleiben anklickbar und zeigen ihre Belohnung erneut.
-- Fortschritt überlebt einen Reload (`localStorage`); „Fortschritt zurücksetzen" verriegelt alles wieder.
+- Nach der letzten Stufe startet das **Mitternachts-Finale**: ein dreiphasiges Feuerwerk mit Gruß, standardmäßig ohne Ton (umschaltbar). `prefers-reduced-motion` ersetzt die Animation durch eine ruhige, statische Szene.
+- Fortschritt überlebt einen Reload (`localStorage`); „Fortschritt zurücksetzen" verriegelt alles wieder. Der komplette Durchlauf lässt sich über „Nochmal spielen" im Finale neu starten.
+
+## Datums-Logik
+
+`COUNTDOWN_ENABLED` in `js/config.js` steuert, wann gespielt werden darf:
+
+- `false` (Standard, Workshop): alle Stufen sind jederzeit der Reihe nach spielbar, das Finale erscheint direkt nach der letzten Stufe.
+- `true`: Die Batterie ist nur am **31.12. und 1.1.** ganztägig spielbar; außerhalb zeigt die Seite „Zu früh dran — das Sylvester-Feuerwerk startet erst am 31.12./1.1.!", die Batterie bleibt verriegelt.
 
 ## Struktur
 
@@ -27,13 +38,16 @@ project-sylvester/
 ├── index.html
 ├── styles.css
 ├── js/
-│   ├── config.js      # API-URL, Storage-Key, Toggles
+│   ├── config.js      # API-URL, Storage-Keys, Toggles
+│   ├── schedule.js    # Datums-/Countdown-Logik
 │   ├── api.js         # Stufen von json-server laden
 │   ├── state.js       # Fortschritt, Freischalt-Logik, Persistenz
 │   ├── render.js      # Batterie und Zustände rendern
-│   ├── quiz.js        # Dialog, Antwortprüfung, Belohnung
-│   └── main.js        # Start, Reset, Fehlerbehandlung
-├── backend/db.json    # 12 Stufen (Datenquelle)
+│   ├── minigames.js   # Texteingabe und Speedclick
+│   ├── quiz.js        # Dialog, Aufgaben-Dispatch, Belohnung
+│   ├── finale.js      # Mitternachts-Finale (Canvas, Sound, Reduced Motion)
+│   └── main.js        # Start, Reset, Fehler- und Storage-Handling
+├── backend/db.json    # 12 Stufen (7 mc, 3 text, 2 speedclick)
 ├── docs/adr/          # Architektur-Entscheidungen
 ├── specs/             # gehärtete Grill-Specs
 └── CHANGELOG.md
@@ -44,8 +58,11 @@ project-sylvester/
 `js/config.js`:
 
 - `API_BASE` — Adresse des json-servers (Default `http://localhost:3000`).
-- `COUNTDOWN_ENABLED` — noch ohne Wirkung; die Datums-/Countdown-Logik folgt in Epic 2.
+- `COUNTDOWN_ENABLED` — aktiviert die Datums-Logik (siehe oben).
 - `STORAGE_KEY` — Schlüssel für den lokalen Fortschritt.
+- `SOUND_KEY` — Schlüssel für die Ton-Präferenz des Finales (Default: aus).
+- `FINALE_DURATION_MS` — Dauer der Feuerwerks-Animation (Default `9000`).
+- `SPEEDCLICK_DEFAULT_LIMIT_MS` — Fallback-Zeitlimit, falls eine Stufe keins mitbringt.
 
 ## Hintergrund
 

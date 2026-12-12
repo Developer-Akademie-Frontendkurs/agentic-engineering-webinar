@@ -8,9 +8,7 @@ const Minigames = (() => {
       .replace(/ß/g, "ss")
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim()
-      .replace(/\s+/g, " ");
+      .replace(/[^a-z0-9]+/g, "");
   }
 
   function shuffle(items) {
@@ -135,7 +133,7 @@ const Minigames = (() => {
     container.appendChild(root);
 
     const shuffled = shuffle(sequence);
-    const buttons = shuffled.map((item, index) => {
+    const buttons = shuffled.map((item) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "speedclick__item";
@@ -211,7 +209,8 @@ const Minigames = (() => {
         attemptStarted = false;
         remainingMs = limitMs;
         relaxed.checked = false;
-        status.textContent = "";
+        setStatus("");
+        if (typeof handlers.onRetry === "function") handlers.onRetry();
         buttons.forEach(({ button }) => {
           button.disabled = false;
           button.classList.remove("speedclick__item--done", "speedclick__item--wrong");
