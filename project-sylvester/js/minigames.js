@@ -459,7 +459,8 @@ const Minigames = (() => {
         first = null;
         lock = false;
         setStatus("Versuch's noch einmal.");
-        second.button.focus();
+        // Only restore focus if the player has not moved on in the meantime.
+        if (grid.contains(document.activeElement)) second.button.focus();
       }, 900);
     }
 
@@ -635,7 +636,8 @@ const Minigames = (() => {
       ignite.disabled = true;
       relaxed.disabled = true;
       spark.classList.add("sequence__spark--lit");
-      setStatus("Gezündet!");
+      // The quiz feedback announces the result; keep this live region quiet.
+      setStatus("");
       Promise.resolve(handlers.onCorrect()).then((saved) => {
         if (saved === false) offerSaveRetry(root, handlers);
       });
@@ -646,8 +648,11 @@ const Minigames = (() => {
       done = true;
       stopTicker();
       ignite.disabled = true;
+      relaxed.disabled = true;
       spark.classList.add("sequence__spark--failed");
-      setStatus(message);
+      // The quiz feedback announces the miss; don't repeat it in a second
+      // aria-live region.
+      setStatus("");
       handlers.onWrong(message);
 
       const retry = document.createElement("button");
@@ -658,6 +663,7 @@ const Minigames = (() => {
         retry.remove();
         done = false;
         ignite.disabled = false;
+        relaxed.disabled = false;
         if (typeof handlers.onRetry === "function") handlers.onRetry();
         startAttempt();
         ignite.focus();

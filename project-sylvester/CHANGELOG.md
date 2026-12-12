@@ -18,4 +18,4 @@
 - „Fortschritt zurücksetzen" und „Nochmal spielen" betreffen nur das aktive Profil
 - Epic 4: Memory-Stufe mit sechs Sylvester-Paaren (Stufe 9) — Karten per Tastatur oder Klick aufdecken, Fehlpaarungen drehen sich nach kurzer Zeit um
 - Lunten-Timing-Stufe (Stufe 10): Funke läuft zur goldenen Marke, „Zünden" im richtigen Moment; zu früh oder zu spät ergibt einen Blindgänger mit erneutem Versuch
-- Beide neuen Stufen haben den Schalter „Ohne Zeitdruck"; bei reduzierter Bewegung startet das Lunten-Timing direkt im statischen Modus
+- Das Lunten-Timing hat den Schalter „Ohne Zeitdruck"; bei reduzierter Bewegung startet es direkt im statischen Modus. Memory braucht keinen Schalter, weil es kein Zeitlimit hat

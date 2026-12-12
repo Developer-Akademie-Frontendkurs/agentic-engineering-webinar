@@ -642,18 +642,6 @@ h1 {
   .quiz__inner {
     padding: 20px;
   }
-
-  .memory__grid {
-    gap: 8px;
-  }
-
-  .memory__face {
-    font-size: 1.65rem;
-  }
-
-  .memory__face--back {
-    font-size: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -678,9 +666,7 @@ h1 {
 
   .profile-card__select,
   .profile-chip,
-  .avatar-option__visual,
-  .memory__face,
-  .sequence__spark {
+  .avatar-option__visual {
     transition: none;
   }
 }
@@ -1101,6 +1087,30 @@ h1 {
 
 .sequence__relaxed {
   justify-self: start;
+}
+
+/* These overrides must follow the base rules above, not the media blocks
+   declared earlier in the file. */
+
+@media (max-width: 480px) {
+  .memory__grid {
+    gap: 8px;
+  }
+
+  .memory__face {
+    font-size: 1.65rem;
+  }
+
+  .memory__face--back {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory__face,
+  .sequence__spark {
+    transition: none;
+  }
 }
 
 /* Profiles */
