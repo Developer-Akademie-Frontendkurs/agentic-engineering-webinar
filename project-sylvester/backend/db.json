@@ -1,0 +1,117 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "type": "mc",
+      "question": "Welches Land feiert den Jahreswechsel traditionell als erstes?",
+      "options": ["Australien", "Neuseeland", "Kiribati (Line Islands)", "Fidschi"],
+      "correctIndex": 2,
+      "reward": "✨ Funke gezündet — Stufe 1 brennt!",
+      "fuseLabel": "Lunte 1"
+    },
+    {
+      "stage": 2,
+      "type": "mc",
+      "question": "Wie heißt der deutsche Brauch, bei dem geschmolzenes Metall in Wasser gegossen wird?",
+      "options": ["Bleigießen", "Wachsziehen", "Zinnwerfen", "Glockenguss"],
+      "correctIndex": 0,
+      "reward": "💧 Der Funke springt weiter — Stufe 2 zischt!",
+      "fuseLabel": "Lunte 2"
+    },
+    {
+      "stage": 3,
+      "type": "mc",
+      "question": "Was wünscht man sich in Deutschland zum Jahreswechsel traditionell?",
+      "options": ["Frohe Ostern!", "Einen guten Rutsch!", "Schöne Feiertage!", "Gute Besserung!"],
+      "correctIndex": 1,
+      "reward": "🎇 Stufe 3 leuchtet — guten Rutsch!",
+      "fuseLabel": "Lunte 3"
+    },
+    {
+      "stage": 4,
+      "type": "mc",
+      "question": "Welches Tier gilt als Glückssymbol zum Jahreswechsel?",
+      "options": ["Fuchs", "Schwein", "Eule", "Hase"],
+      "correctIndex": 1,
+      "reward": "🐷 Glücksschwein an Bord — Stufe 4 brennt!",
+      "fuseLabel": "Lunte 4"
+    },
+    {
+      "stage": 5,
+      "type": "mc",
+      "question": "Wie viele Schläge schlägt die Turmuhr um Mitternacht?",
+      "options": ["10", "11", "12", "24"],
+      "correctIndex": 2,
+      "reward": "🔔 Zwölf Schläge — Stufe 5 zündet!",
+      "fuseLabel": "Lunte 5"
+    },
+    {
+      "stage": 6,
+      "type": "mc",
+      "question": "Welche Frucht isst man in Spanien zu jedem Glockenschlag um Mitternacht?",
+      "options": ["Olive", "Weintraube", "Kirsche", "Feige"],
+      "correctIndex": 1,
+      "reward": "🍇 Zwölf Trauben — Stufe 6 funkelt!",
+      "fuseLabel": "Lunte 6"
+    },
+    {
+      "stage": 7,
+      "type": "mc",
+      "question": "In welchem Land isst man zu Neujahr Linsen als Glücksbringer?",
+      "options": ["Italien", "Norwegen", "Portugal", "Griechenland"],
+      "correctIndex": 0,
+      "reward": "🍲 Linsen fürs Glück — Stufe 7 brennt!",
+      "fuseLabel": "Lunte 7"
+    },
+    {
+      "stage": 8,
+      "type": "mc",
+      "question": "Wie heißt der spanische Brauch mit den zwölf Trauben?",
+      "options": ["Las Uvas", "La Noche", "El Año", "La Fiesta"],
+      "correctIndex": 0,
+      "reward": "🇪🇸 ¡Las Uvas! — Stufe 8 ist gezündet!",
+      "fuseLabel": "Lunte 8"
+    },
+    {
+      "stage": 9,
+      "type": "mc",
+      "question": "Was bedeutet die Redewendung „zwischen den Jahren“?",
+      "options": [
+        "Die Zeit zwischen Weihnachten und Neujahr",
+        "Die Tage vor Heiligabend",
+        "Den ersten Montag im Januar",
+        "Die Nacht vom 30. auf den 31. Dezember"
+      ],
+      "correctIndex": 0,
+      "reward": "📅 Stufe 9 knackt die Zeit — Funke frei!",
+      "fuseLabel": "Lunte 9"
+    },
+    {
+      "stage": 10,
+      "type": "mc",
+      "question": "Was brennt bei einer Feuerzangenbowle traditionell über dem Glühwein?",
+      "options": ["Der Zuckerhut", "Die Zitrone", "Der Zimtstab", "Das Glas"],
+      "correctIndex": 0,
+      "reward": "🔥 Zuckerhut in Flammen — Stufe 10 glüht!",
+      "fuseLabel": "Lunte 10"
+    },
+    {
+      "stage": 11,
+      "type": "mc",
+      "question": "Wie heißt der letzte Tag des Jahres im deutschen Kalender?",
+      "options": ["Silvester", "Nikolaus", "Heiligabend", "Karfreitag"],
+      "correctIndex": 0,
+      "reward": "🎊 Stufe 11 brennt — nur noch eine Lunte!",
+      "fuseLabel": "Lunte 11"
+    },
+    {
+      "stage": 12,
+      "type": "mc",
+      "question": "Wofür steht „Auld Lang Syne“ im englischsprachigen Neujahrslied?",
+      "options": ["Die gute alte Zeit", "Frohes neues Jahr", "Mitternacht", "Glück und Segen"],
+      "correctIndex": 0,
+      "reward": "🎆 Die letzte Lunte brennt — das Finale wartet!",
+      "fuseLabel": "Finale · Stufe 12"
+    }
+  ]
+}
