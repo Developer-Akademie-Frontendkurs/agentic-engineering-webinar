@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Zünde die Feuerwerksbatterie Lunte für Lunte bis zum Mitternachts-Finale."
+    />
+    <title>Sylvester-Batterie</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/battery.css" />
+    <link rel="stylesheet" href="styles/dialog.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="app-header">
+        <div class="app-header__top">
+          <p class="app-header__overline">31. Dezember · Mitternacht</p>
+          <button class="ghost-button ghost-button--small" id="reset-button" type="button">
+            <span aria-hidden="true">↺</span>
+            Neu starten
+          </button>
+        </div>
+
+        <h1 class="app-header__title">Sylvester-Batterie</h1>
+        <p class="app-header__subtitle" id="subtitle">
+          Zünde Lunte für Lunte bis zum Finale.
+        </p>
+
+        <div
+          class="progress"
+          id="progress"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="12"
+          aria-valuenow="0"
+          aria-label="Fortschritt: 0 von 12 Stufen gezündet"
+        >
+          <div class="progress__track">
+            <div class="progress__fill" id="progress-fill"></div>
+          </div>
+          <p class="progress__text" id="progress-text">0 / 12 gezündet</p>
+        </div>
+
+        <button class="primary-button primary-button--finale" id="finale-button" type="button" hidden>
+          Finale ansehen
+        </button>
+      </header>
+
+      <div class="floating-status" id="floating-status" hidden aria-hidden="true">
+        <span class="floating-status__title">Sylvester-Batterie</span>
+        <span class="floating-status__progress" id="floating-progress">0 / 12</span>
+      </div>
+
+      <main>
+        <p class="loading-state" id="loading-state">Batterie wird aufgebaut …</p>
+
+        <section class="error-state" id="error-state" hidden>
+          <h2>Die Batterie lässt sich nicht laden.</h2>
+          <p>Bitte prüfe, ob der lokale Server läuft, und versuche es erneut.</p>
+          <button class="primary-button" id="retry-button" type="button">Erneut laden</button>
+        </section>
+
+        <div class="battery-shell" id="battery-shell" hidden>
+          <div class="battery-cap" aria-hidden="true"><span class="battery-cap__spark"></span></div>
+          <div class="battery-fuse" aria-hidden="true">
+            <div class="battery-fuse__progress" id="fuse-progress"></div>
+          </div>
+          <ol class="battery" id="battery" aria-label="Feuerwerksbatterie mit 12 Stufen"></ol>
+          <div class="battery-base" aria-hidden="true"></div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <p>Ein kleines Sylvester-Spiel für die ganze Familie.</p>
+      </footer>
+    </div>
+
+    <dialog
+      class="dialog"
+      id="quiz-dialog"
+      aria-labelledby="quiz-title"
+      aria-describedby="quiz-question"
+    >
+      <div class="dialog__surface">
+        <header class="dialog__header">
+          <div>
+            <p class="dialog__eyebrow" id="quiz-eyebrow">Stufe 1 von 12</p>
+            <h2 class="dialog__title" id="quiz-title">Lunte 1</h2>
+          </div>
+          <button class="icon-button" id="quiz-close" type="button" aria-label="Quiz schließen">
+            ×
+          </button>
+        </header>
+
+        <p class="dialog__question" id="quiz-question"></p>
+
+        <div
+          class="dialog__options"
+          id="quiz-options"
+          role="group"
+          aria-labelledby="quiz-question"
+        ></div>
+
+        <p class="dialog__feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+
+        <footer class="dialog__footer">
+          <button class="primary-button" id="quiz-continue" type="button" hidden>
+            Weiter zur nächsten Lunte
+          </button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog
+      class="dialog dialog--confirm"
+      id="confirm-dialog"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-text"
+    >
+      <div class="dialog__surface">
+        <h2 class="dialog__title" id="confirm-title">Wirklich neu starten?</h2>
+        <p class="dialog__text" id="confirm-text">
+          Der gesamte Fortschritt geht verloren. Die Batterie beginnt wieder bei Stufe 1.
+        </p>
+        <div class="dialog__actions">
+          <button class="ghost-button" id="confirm-cancel" type="button">Abbrechen</button>
+          <button class="danger-button" id="confirm-reset" type="button">Neu starten</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      class="dialog dialog--completion"
+      id="completion-dialog"
+      aria-labelledby="completion-title"
+      aria-describedby="completion-text"
+    >
+      <div class="dialog__surface completion">
+        <div class="completion__glow" aria-hidden="true"></div>
+        <p class="dialog__eyebrow">Alle 12 Stufen</p>
+        <h2 class="dialog__title" id="completion-title">Batterie komplett gezündet!</h2>
+        <p class="dialog__text" id="completion-text">
+          Die Lunten brennen bis zur Spitze. Frohes neues Jahr!
+        </p>
+        <div class="dialog__actions">
+          <button class="ghost-button" id="completion-close" type="button">Zur Batterie</button>
+          <button class="primary-button" id="completion-reset" type="button">Neues Spiel</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
