@@ -1041,9 +1041,28 @@ h1 {
   border-radius: 50%;
 }
 
+.profile-card__name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
 .profile-card__name {
   font-size: 1.05rem;
   font-weight: 600;
+}
+
+.profile-card__active {
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1205;
+  background: var(--gold);
+  border-radius: 999px;
 }
 
 .profile-card__progress {

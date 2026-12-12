@@ -81,21 +81,33 @@ const Profile = (() => {
     avatar.textContent = profile.avatar || "🎆";
     avatar.setAttribute("aria-hidden", "true");
 
+    const nameRow = document.createElement("span");
+    nameRow.className = "profile-card__name-row";
+
     const name = document.createElement("span");
     name.className = "profile-card__name";
     name.textContent = profile.name;
+    nameRow.appendChild(name);
+
+    if (profile.id === activeId) {
+      const badge = document.createElement("span");
+      badge.className = "profile-card__active";
+      badge.textContent = "Aktiv";
+      nameRow.appendChild(badge);
+    }
 
     const progress = document.createElement("span");
     progress.className = "profile-card__progress";
     progress.textContent = solved + " von 12 Stufen gezündet";
 
-    select.append(avatar, name, progress);
+    select.append(avatar, nameRow, progress);
     select.addEventListener("click", () => handlers.onEnter(profile));
 
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "icon-button profile-card__delete";
     remove.textContent = "×";
+    remove.title = "Profil löschen";
     remove.setAttribute("aria-label", "Profil " + profile.name + " löschen");
     remove.addEventListener("click", () => handleDelete(profile));
 
